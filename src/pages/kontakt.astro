@@ -31,8 +31,7 @@ const contactPageSchema = JSON.stringify({
     "@type": "Person",
     "name": authorProfile.name,
     "jobTitle": "Operator i Administrator serwisu",
-    "url": authorProfile.url,
-    "email": "kontakt@linijka.onl"
+    "url": authorProfile.url
   }
 });
 
@@ -66,7 +65,7 @@ const schemaMarkup = JSON.stringify([
           Chętnie poznam Twoją opinię.
         </p>
 
-        <div class="contact-card">
+        <div class="contact-card" id="formularz">
           <div class="contact-card-icon" aria-hidden="true">
             <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <rect width="20" height="16" x="2" y="4" rx="2"></rect>
@@ -75,8 +74,20 @@ const schemaMarkup = JSON.stringify([
           </div>
           <div class="contact-card-info">
             <h2>Napisz do nas bezpośrednio</h2>
-            <p>Najszybszą formą kontaktu jest przesłanie wiadomości e-mail na adres:</p>
-            <a href="mailto:kontakt@linijka.onl" class="contact-email">kontakt@linijka.onl</a>
+            <p>Najszybszą formą kontaktu jest formularz poniżej. Wiadomość trafia bezpośrednio do operatora serwisu.</p>
+            <form class="contact-form" action="https://formsubmit.co/thisisabuzarnaqvi@gmail.com" method="POST">
+              <input type="hidden" name="_subject" value="Linijka.onl — wiadomość z formularza kontaktowego" />
+              <input type="hidden" name="_captcha" value="false" />
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+              <input type="hidden" name="_next" value="https://www.linijka.onl/kontakt/" />
+              <label class="contact-form-label" for="contact-name">Imię</label>
+              <input class="contact-form-input" type="text" id="contact-name" name="name" required autocomplete="name" />
+              <label class="contact-form-label" for="contact-email">Adres e-mail</label>
+              <input class="contact-form-input" type="email" id="contact-email" name="email" required autocomplete="email" />
+              <label class="contact-form-label" for="contact-message">Wiadomość</label>
+              <textarea class="contact-form-input" id="contact-message" name="message" rows="6" required></textarea>
+              <button class="btn btn-primary" type="submit">Wyślij wiadomość</button>
+            </form>
             <p class="contact-hint">Staramy się odpowiadać na wszystkie wiadomości w ciągu 24–48 godzin w dni robocze.</p>
           </div>
         </div>
@@ -101,7 +112,7 @@ const schemaMarkup = JSON.stringify([
               </div>
               <div>
                 <dt>Adres e-mail:</dt>
-                <dd><a href="mailto:kontakt@linijka.onl">kontakt@linijka.onl</a></dd>
+                <dd><a href="#formularz">Formularz kontaktowy na tej stronie</a></dd>
               </div>
               <div>
                 <dt>Profil serwisu:</dt>
@@ -219,23 +230,38 @@ const schemaMarkup = JSON.stringify([
     color: var(--text-secondary);
   }
 
-  .contact-email {
-    display: inline-block;
-    font-size: 1.25rem;
-    font-weight: 700;
-    color: var(--accent);
-    text-decoration: none;
-    padding: var(--space-2) var(--space-4);
-    background: #ffffff;
-    border: 1px solid var(--accent);
-    border-radius: var(--radius-md);
-    transition: all var(--transition-fast);
+  .contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-3);
   }
 
-  .contact-email:hover {
-    background: var(--accent);
-    color: #ffffff;
-    text-decoration: none;
+  .contact-form-label {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .contact-form-input {
+    width: 100%;
+    padding: var(--space-3);
+    border: 1px solid var(--border-dark);
+    border-radius: var(--radius-md);
+    font-size: 0.9375rem;
+    font-family: inherit;
+    background: #ffffff;
+    color: var(--text-primary);
+  }
+
+  .contact-form-input:focus {
+    outline: 2px solid var(--accent);
+    outline-offset: 1px;
+  }
+
+  .contact-form .btn {
+    align-self: flex-start;
+    margin-top: var(--space-2);
   }
 
   .contact-hint {
